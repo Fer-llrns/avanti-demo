@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avanti · Biomecánica y Podología · A Coruña</title>
+<meta name="description" content="Estudio de la pisada, análisis de la carrera y plantillas a medida en A Coruña. Daniel Barbeito, podólogo. Pide cita por WhatsApp: 623 17 63 78.">
+<meta name="theme-color" content="#F4F4F1">
+<link rel="canonical" href="https://fer-llrns.github.io/avanti-demo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Avanti · Biomecánica y Podología">
+<meta property="og:url" content="https://fer-llrns.github.io/avanti-demo/">
+<meta property="og:title" content="Avanti · Biomecánica y Podología · A Coruña">
+<meta property="og:description" content="Estudio de la pisada, análisis de la carrera y plantillas a medida en A Coruña.">
+<meta property="og:image" content="https://fer-llrns.github.io/avanti-demo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tu pisada, analizada. Avanti · Biomecánica y Podología.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Avanti · Biomecánica y Podología · A Coruña">
+<meta name="twitter:description" content="Estudio de la pisada, análisis de la carrera y plantillas a medida en A Coruña.">
+<meta name="twitter:image" content="https://fer-llrns.github.io/avanti-demo/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@900&amp;text=avanti&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700&family=Barlow:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --ink:#16181B; --ink-2:#202328; --paper:#F4F4F1; --tech:#8A8F96; --light:#E4E5E1; --or:#9FD0CB; --or-d:#2D7472;
+  --r:6px; --pad:clamp(20px,5vw,64px); --max:1360px;
+  --fc:"Barlow Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;
+  --fb:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --fm:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1); --line:rgba(138,143,150,.45);
+  --grid:linear-gradient(rgba(22,24,27,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,24,27,.04) 1px,transparent 1px);
+  --grid-d:linear-gradient(rgba(244,244,241,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(244,244,241,.04) 1px,transparent 1px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:76px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--ink);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+@media (min-width:900px){body{padding-bottom:0}}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+ul,ol{list-style:none;margin:0;padding:0}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--or-d);outline-offset:3px;border-radius:2px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--or);color:var(--ink);padding:12px 16px;border-radius:var(--r);font-family:var(--fm);font-size:12px}
+.skip:focus{top:12px}
+
+/* type */
+.mono{font-family:var(--fm);font-weight:500;font-size:11.5px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase}
+.tag{display:flex;align-items:center;gap:12px;color:var(--tech)}
+.tag::before{content:"";width:22px;height:1px;background:currentColor;flex:none}
+.h-xl,.h-lg{font-family:var(--fc);font-weight:700;text-transform:uppercase;line-height:.92;letter-spacing:-.005em}
+.h-xl{font-size:clamp(52px,14.6vw,60px)}
+.h-lg{font-size:clamp(46px,12.4vw,56px)}
+@media (min-width:900px){.h-xl{font-size:clamp(76px,7.8vw,112px)}.h-lg{font-size:clamp(64px,6.2vw,96px)}}
+.h-xl em,.h-lg em,.big em{font-style:italic;color:var(--or-d);padding-right:.04em}
+.study em,.contact em,.menu em{color:var(--or)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:var(--r);
+  font-family:var(--fc);font-weight:700;font-size:20px;letter-spacing:.03em;text-transform:uppercase;line-height:1;white-space:nowrap;
+  transition:transform .25s var(--ease),background-color .25s,color .25s,border-color .25s}
+.btn-or{background:var(--or);color:var(--ink)}
+.btn-line{border:1.5px solid currentColor}
+.btn .arr{display:inline-block;transition:transform .3s var(--ease)}
+.btn:active{transform:scale(.98)}
+@media (hover:hover){
+  .btn-or:hover{background:#B6DDD9}
+  .btn:hover .arr{transform:translateX(4px)}
+  .btn-line:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .on-dark .btn-line:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+}
+
+/* logo */
+.logo{display:block;height:30px;width:auto;color:#1D1C1A;--knock:#F4F4F1}
+.logo text{font-family:"Merriweather",Georgia,"Times New Roman",serif;font-weight:900}
+
+/* ===== NAV ===== */
+.nav{position:fixed;inset:0 0 auto;z-index:60;height:64px;transition:background-color .35s,box-shadow .35s}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav.scrolled{background:rgba(244,244,241,.82);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 rgba(22,24,27,.08)}
+.nav-brand{display:flex;align-items:center;min-height:48px}
+.nav-links{display:none;gap:28px}
+.nav-links a{color:var(--ink);opacity:.72;transition:opacity .2s;padding:14px 0}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav .btn{min-height:44px;padding:0 16px;font-size:18px}
+.burger{width:48px;height:48px;display:grid;place-items:center;border-radius:var(--r)}
+.burger span{display:block;width:22px;height:2px;background:currentColor;transition:transform .35s var(--ease)}
+.burger span+span{margin-top:6px}
+.burger i{display:block}
+body:not(.js-ready) .burger{display:none}
+.menu-open .nav{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--paper)}
+.menu-open .nav .logo{color:var(--paper);--knock:#16181B}
+.menu-open .burger span:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media (min-width:900px){
+  .nav{height:72px}
+  .nav-links{display:flex}
+  .burger{display:none}
+  .nav .btn{min-height:48px;padding:0 20px}
+  @media (hover:hover){.nav-links a:hover{opacity:1}}
+}
+.menu{position:fixed;inset:0;z-index:55;background:var(--ink);color:var(--paper);background-image:var(--grid-d);background-size:40px 40px;
+  display:flex;flex-direction:column;justify-content:space-between;padding:96px var(--pad) calc(28px + env(safe-area-inset-bottom));
+  visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s;overflow-y:auto}
+.menu-open .menu{visibility:visible;opacity:1;transition:opacity .35s}
+.menu li{overflow:hidden;border-bottom:1px solid rgba(138,143,150,.25)}
+.menu li a{display:flex;align-items:baseline;gap:14px;padding:10px 0;font-family:var(--fc);font-weight:700;text-transform:uppercase;font-size:clamp(44px,13vw,60px);line-height:1;
+  transform:translateY(105%);transition:transform .5s var(--ease)}
+.menu li a .mono{color:var(--or);font-size:11px}
+.menu-open .menu li a{transform:none;transition-delay:calc(.08s + var(--i) * .06s)}
+.menu-foot{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+.menu-foot .btn{width:100%}
+@media (min-width:900px){.menu{display:none}}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100svh;background:var(--paper);background-image:var(--grid);background-size:40px 40px;background-position:center top;padding:88px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;gap:34px}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start}
+.hero-copy .tag{margin-bottom:18px}
+.hl{display:block;overflow:hidden;padding:0 .1em .02em 0;margin:0 -.1em -.02em 0}
+.hl>span{display:block}
+.hero h1{font-size:clamp(52px,15.6vw,64px)}
+.hero-sub{margin-top:16px;max-width:30em;font-size:17px;color:rgba(22,24,27,.74)}
+.hero-ctas{display:flex;gap:10px;margin-top:22px;width:100%}
+.hero-ctas .btn{flex:1 1 auto}
+.hero-ctas .btn-or{flex:1.7 1 auto}
+.gchip{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:8px 14px 8px 10px;border:1px solid var(--line);border-radius:var(--r);background:rgba(244,244,241,.7);min-height:48px}
+.gchip svg{width:18px;height:18px}
+.gchip b{font-family:var(--fc);font-weight:700;font-size:20px;line-height:1}
+.gchip .stars{display:flex;gap:2px}
+.gchip .stars svg{width:12px;height:12px}
+.stars path{fill:var(--or-d)}
+.card .stars path{fill:var(--or)}
+.hero-meta{display:none}
+@media (max-width:359px){.hero-ctas{flex-direction:column}}
+@media (max-width:400px){.hero-copy .tag{font-size:10.5px;letter-spacing:.12em}}
+@media (min-width:900px){
+  .hero{display:flex;align-items:center;padding:110px 0 56px}
+  .hero .wrap{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(40px,5vw,88px);align-items:center}
+  .hero h1{font-size:clamp(84px,8.6vw,112px)}
+  .hero-sub{font-size:19px;margin-top:24px}
+  .hero-ctas{width:auto;margin-top:32px}
+  .hero-ctas .btn{flex:none;min-height:56px;padding:0 26px;font-size:21px}
+  .gchip{margin-top:22px}
+  .hero-meta{display:flex;gap:28px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--tech);width:100%}
+}
+
+/* plate (pressure map container) */
+.plate{position:relative;background:var(--ink);color:var(--paper);border-radius:var(--r);padding:14px 14px 12px;overflow:hidden}
+.plate-head,.plate-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--tech)}
+.plate-head .live{display:flex;align-items:center;gap:8px;color:var(--paper)}
+.plate-head .live i{width:7px;height:7px;border-radius:50%;background:var(--or);display:block}
+.plate .pmap{width:100%;height:auto;margin:6px 0 4px}
+.legend{display:flex;align-items:center;gap:10px}
+.legend .bar{width:min(36vw,150px);height:6px;border-radius:2px;background:linear-gradient(90deg,#2B59FF,#2BD67B,#FFD23F,#FF3B2F)}
+.plate .crn{position:absolute;width:12px;height:12px;border-color:rgba(244,244,241,.35);border-style:solid;border-width:0}
+.crn.tl{left:8px;top:8px;border-left-width:1px;border-top-width:1px}.crn.tr{right:8px;top:8px;border-right-width:1px;border-top-width:1px}
+.crn.bl{left:8px;bottom:8px;border-left-width:1px;border-bottom-width:1px}.crn.br{right:8px;bottom:8px;border-right-width:1px;border-bottom-width:1px}
+.plate-head,.plate-foot{padding:0 8px}
+@media (min-width:900px){.hero .plate{padding:20px 20px 16px}.hero .plate .pmap{max-height:calc(100svh - 270px);margin:10px auto 8px}}
+
+/* map svg */
+.pmap .shape *{fill:#2B59FF;fill-opacity:.22}
+.pmap .outline *{fill:none;stroke:#8A8F96;stroke-opacity:.7;stroke-width:1;vector-effect:non-scaling-stroke}
+.pmap .ln{stroke:#8A8F96;stroke-width:1;vector-effect:non-scaling-stroke}
+.pmap .dt{fill:#16181B;stroke:#9FD0CB;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.pmap .tx{fill:#F4F4F1}
+.pmap .side{fill:#8A8F96;font-size:11px}
+.pmap .z{transform-box:fill-box;transform-origin:50% 50%}
+.js-ready .pmap .cool,.js-ready .pmap .hot,.js-ready .pmap .tx,.js-ready .pmap .dt{opacity:0}
+.js-ready .pmap .ln{transform:scaleX(0);transform-box:fill-box}
+.js-ready .pmap .ldr-l .ln{transform-origin:100% 50%}
+.js-ready .pmap .ldr-r .ln{transform-origin:0 50%}
+.pmap.on .cool{opacity:1;transition:opacity 1s ease .2s}
+.pmap.on .hot{opacity:1;transition:opacity 1.3s ease 1s}
+.pmap.on .dt{opacity:1;transition:opacity .4s ease calc(1.6s + var(--d,0s))}
+.pmap.on .ln{transform:none;transition:transform .7s var(--ease) calc(1.7s + var(--d,0s))}
+.pmap.on .tx{opacity:1;transition:opacity .5s ease calc(2.1s + var(--d,0s))}
+@media (prefers-reduced-motion:no-preference){
+  .pmap.on .foot-l .heat{animation:shiftL 7s ease-in-out 2.6s infinite}
+  .pmap.on .foot-r .heat{animation:shiftR 7s ease-in-out 2.6s infinite}
+  .pmap.on .z-heel{animation:pulse 3.5s ease-in-out 2.6s infinite}
+  .pmap.on .z-fore{animation:pulse 3.5s ease-in-out 4.35s infinite}
+  .pmap.on .z-toes{animation:pulse 3.5s ease-in-out 4.6s infinite}
+  .plate-head .live i{animation:blink 1.6s steps(1) infinite}
+}
+@keyframes shiftL{0%,100%{opacity:1}50%{opacity:.42}}
+@keyframes shiftR{0%,100%{opacity:.42}50%{opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(.96)}50%{transform:scale(1.05)}}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.2}}
+
+/* hero entrance */
+.js-ready .hero .hl>span{transform:translateY(108%)}
+.js-ready .hero .fade{opacity:0;transform:translateY(14px)}
+.is-loaded .hero .hl>span{transform:none;transition:transform 1s var(--ease)}
+.is-loaded .hero .hl:nth-child(2)>span{transition-delay:.1s}
+.is-loaded .hero .fade{opacity:1;transform:none;transition:opacity .8s ease var(--fd,.3s),transform .8s var(--ease) var(--fd,.3s)}
+
+/* ===== TICKER ===== */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;border-block:1px solid #000;padding:16px 0}
+.ticker-track{display:flex;width:max-content;animation:tick 48s linear infinite}
+.ticker-track ul{display:flex;align-items:center;flex:none}
+.ticker li{display:flex;align-items:center;white-space:nowrap;font-size:12.5px}
+.ticker li::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--or);margin:0 26px}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.ticker{overflow-x:auto}}
+
+/* ===== sections ===== */
+section{position:relative}
+.sec{padding:84px 0}
+@media (min-width:900px){.sec{padding:140px 0}}
+.sec-head{display:flex;flex-direction:column;gap:18px;margin-bottom:44px}
+@media (min-width:900px){.sec-head{margin-bottom:72px}}
+.on-dark{background:var(--ink);color:var(--paper)}
+.on-dark .tag{color:var(--tech)}
+
+/* ===== ESTUDIO ===== */
+.study{background:var(--ink);color:var(--paper);background-image:var(--grid-d);background-size:40px 40px}
+.study-grid{display:grid;gap:0}
+.study-aside{display:none}
+.steps{position:relative;padding-left:34px}
+.steps .rail{position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:rgba(138,143,150,.35)}
+.steps .rail i{position:absolute;inset:0;background:var(--or);transform-origin:50% 0;display:block}
+.js-ready.gsap-on .steps .rail i{transform:scaleY(0)}
+.step{position:relative;padding:0 0 56px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:-34px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:1.5px solid var(--or)}
+.step .mono{color:var(--or)}
+.step h3{font-family:var(--fc);font-weight:700;text-transform:uppercase;font-size:clamp(38px,11vw,46px);line-height:.92;margin:12px 0 12px}
+.step p{font-size:18px;color:rgba(244,244,241,.82);max-width:26em}
+.step .fig{margin-top:22px;width:100%;max-width:340px;height:auto;color:var(--tech)}
+.fig .o{stroke:#9FD0CB}
+.fig *{vector-effect:non-scaling-stroke}
+@media (min-width:900px){
+  .study-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,110px);align-items:start}
+  .study-aside{display:block;position:sticky;top:120px;height:calc(100vh - 180px);max-height:640px}
+  .bignum{display:flex;gap:28px;height:100%}
+  .prog{position:relative;width:2px;height:100%;background:rgba(138,143,150,.3);flex:none}
+  .prog i{position:absolute;inset:0;background:var(--or);transform-origin:50% 0;display:block}
+  .js-ready.gsap-on .prog i{transform:scaleY(0)}
+  .num-col{display:flex;flex-direction:column;justify-content:space-between}
+  .num-win{height:.86em;overflow:hidden;font-family:var(--fc);font-weight:700;font-style:italic;font-size:clamp(200px,20vw,300px);line-height:.86;color:var(--or);letter-spacing:-.02em}
+  .num-strip{display:flex;flex-direction:column;transition:transform .7s var(--ease)}
+  .num-strip span{display:block;height:.86em}
+  .num-cap{color:var(--tech)}
+  .num-cap b{display:block;color:var(--paper);font-family:var(--fc);font-weight:700;font-size:28px;letter-spacing:.02em;line-height:1;margin-top:8px;transition:opacity .3s}
+  .steps{padding-left:0}
+  .steps .rail,.step::before{display:none}
+  .step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:0;border-top:1px solid rgba(138,143,150,.25);opacity:.32;transition:opacity .5s}
+  .step:last-child{min-height:56vh}
+  .step.active,.step.static{opacity:1}
+  .step h3{font-size:clamp(56px,5.6vw,84px)}
+  .step p{font-size:21px}
+  .step .fig{max-width:420px;margin-top:30px}
+  .no-gsap .step{opacity:1}
+}
+
+/* ===== PARA QUIÉN ===== */
+.who{background:var(--paper);background-image:var(--grid);background-size:40px 40px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(var(--pad) * -1) 0;padding:0 var(--pad);border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;flex:none;scroll-snap-align:start;min-height:64px;padding:8px 14px 12px 0;margin-right:10px;font-family:var(--fc);font-weight:700;text-transform:uppercase;font-size:clamp(38px,11vw,46px);line-height:1;color:var(--tech);display:flex;align-items:flex-end;gap:10px;transition:color .3s}
+.tab .mono{font-size:10.5px;margin-bottom:6px;color:var(--tech)}
+.tab::after{content:"";position:absolute;left:0;right:14px;bottom:-1px;height:3px;background:var(--or-d);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"] .mono{color:var(--or-d)}
+.tab[aria-selected="true"]::after{transform:none}
+@media (hover:hover){.tab:hover{color:var(--ink)}}
+.panels{position:relative;overflow:hidden;margin-top:34px}
+.sweep{position:absolute;inset:0;background:var(--or);z-index:3;transform:translateX(-101%);pointer-events:none}
+.sweep.go{animation:sweep .7s cubic-bezier(.7,0,.3,1)}
+@keyframes sweep{0%{transform:translateX(-101%)}45%,55%{transform:translateX(0)}100%{transform:translateX(101%)}}
+.panel{display:grid;gap:28px}
+.panel+.panel{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.js-ready .panel+.panel{margin-top:0;padding-top:0;border-top:0}
+.panel[hidden]{display:none}
+.panel-title{font-family:var(--fc);font-weight:700;text-transform:uppercase;font-size:20px;color:var(--or-d);letter-spacing:.04em}
+.js-ready .panel-title{display:none}
+.panel .big{font-family:var(--fc);font-weight:700;text-transform:uppercase;font-size:clamp(44px,12.4vw,56px);line-height:.92}
+.panel .lead{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.plist li{display:grid;grid-template-columns:52px 1fr;align-items:center;min-height:64px;border-top:1px solid var(--line);font-size:19px;font-weight:500}
+.plist li:last-child{border-bottom:1px solid var(--line)}
+.plist .mono{color:var(--tech)}
+@media (min-width:900px){
+  .tabs{gap:clamp(24px,4vw,64px);margin:0;padding:0;overflow:visible}
+  .tab{font-size:clamp(52px,5vw,76px);padding-right:0;margin-right:0}
+  .tab::after{right:0}
+  .panels{margin-top:64px}
+  .panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);align-items:start}
+  .panel .big{font-size:clamp(64px,6vw,92px)}
+  .plist li{font-size:21px;min-height:76px}
+}
+
+/* ===== DANIEL ===== */
+.daniel{background:var(--light);overflow:hidden}
+.daniel-grid{display:grid;gap:36px}
+.dname{font-size:clamp(60px,18vw,78px)}
+.dname span{display:block}
+.dname em{display:block}
+.ddata{border-top:1px solid rgba(22,24,27,.22)}
+.ddata li{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;border-bottom:1px solid rgba(22,24,27,.22);font-size:12.5px;color:var(--ink)}
+.ddata li .mono:last-child{color:var(--tech)}
+.motto{font-family:var(--fc);font-weight:700;font-style:italic;text-transform:uppercase;font-size:clamp(36px,10vw,44px);line-height:.95;margin-top:28px}
+.motto small{display:block;font-family:var(--fm);font-style:normal;font-weight:500;font-size:11px;letter-spacing:.16em;color:var(--tech);margin-bottom:10px}
+.dcard{position:relative}
+.dcard .plate{padding:12px 12px 10px}
+.dcard .cap{display:flex;justify-content:space-between;margin-top:12px;color:var(--tech)}
+@media (min-width:900px){
+  .daniel-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:start}
+  .dhead{grid-column:1 / span 8}
+  .dname{font-size:clamp(110px,12.6vw,190px);line-height:.86}
+  .dname em{padding-left:clamp(60px,9vw,150px)}
+  .dcard{grid-column:9 / span 4;grid-row:1 / span 2;margin-top:120px}
+  .dinfo{grid-column:2 / span 6;margin-top:56px}
+  .ddata li{font-size:13px;min-height:64px}
+  .motto{font-size:clamp(48px,4.4vw,64px);margin-top:44px}
+}
+
+/* ===== OPINIONES ===== */
+.reviews{background:var(--paper)}
+.hook{margin:0 0 44px}
+.hook q{display:block;font-family:var(--fc);font-weight:700;font-style:italic;text-transform:uppercase;font-size:clamp(40px,11vw,52px);line-height:.95;text-wrap:balance;quotes:"“" "”"}
+.hook q::before{color:var(--or-d)}.hook q::after{color:var(--or-d)}
+.hook figcaption{margin-top:14px;color:var(--tech)}
+#who-t{line-height:1}
+@media (min-width:900px){.hook{max-width:760px;margin-bottom:64px}.hook q{font-size:clamp(56px,5vw,80px)}.sec-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}}
+.car-wrap{position:relative}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 6px;scroll-padding-inline:var(--pad);overscroll-behavior-x:contain}
+.car::-webkit-scrollbar{display:none}
+.card{flex:0 0 86%;scroll-snap-align:start;background:var(--ink);color:var(--paper);border-radius:var(--r);padding:26px 24px 22px;display:flex;flex-direction:column;min-height:380px;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background-image:var(--grid-d);background-size:28px 28px;pointer-events:none}
+.card .qm{font-family:var(--fc);font-weight:700;font-style:italic;font-size:120px;line-height:.62;height:56px;color:var(--or)}
+.card p{font-size:18px;line-height:1.5;margin-top:14px;flex:1;position:relative;z-index:1}
+.card footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid rgba(138,143,150,.3);position:relative;z-index:1}
+.card .who-n{font-family:var(--fm);font-weight:500;font-size:13px;letter-spacing:.04em}
+.card .src{display:flex;align-items:center;gap:8px;flex:none}
+.card .src svg{width:16px;height:16px}
+.card .stars{display:flex;gap:2px}.card .stars svg{width:11px;height:11px}
+.car-ui{display:flex;align-items:center;gap:20px;margin-top:26px}
+.car-bar{position:relative;flex:1;height:2px;background:rgba(22,24,27,.14);overflow:hidden}
+.car-bar i{position:absolute;inset:0;background:var(--or-d);transform-origin:0 50%;transform:scaleX(.25);display:block;transition:transform .15s linear}
+.car-arrows{display:none;gap:8px}
+.car-arrows button{width:52px;height:52px;border:1.5px solid var(--ink);border-radius:var(--r);display:grid;place-items:center;transition:background-color .2s,color .2s,opacity .2s}
+.car-arrows button:disabled{opacity:.3;cursor:default}
+.car-arrows svg{width:20px;height:20px}
+@media (hover:hover){.car-arrows button:not(:disabled):hover{background:var(--ink);color:var(--paper)}}
+@media (min-width:900px){
+  .card{flex-basis:clamp(420px,38vw,540px);padding:34px 32px 26px;min-height:420px}
+  .card p{font-size:19px}
+  .car-arrows{display:flex}
+}
+
+/* ===== CONTACTO ===== */
+.contact{background:var(--ink);color:var(--paper);background-image:var(--grid-d);background-size:40px 40px}
+.contact h2{margin:18px 0 34px}
+.cta-big{display:grid;gap:12px}
+.cta-big .btn{min-height:64px;font-size:23px;width:100%}
+.cinfo{display:grid;gap:0;margin-top:56px;border-top:1px solid rgba(138,143,150,.3)}
+.ccol{padding:28px 0;border-bottom:1px solid rgba(138,143,150,.3)}
+.ccol .mono.t{color:var(--tech);margin-bottom:14px}
+.ccol address{font-style:normal;font-size:19px;line-height:1.45}
+.ccol .lnk{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:8px;color:var(--or);font-family:var(--fc);font-weight:700;font-size:21px;text-transform:uppercase;letter-spacing:.03em}
+.hours li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:7px 0;font-size:15.5px;color:rgba(244,244,241,.7);border-bottom:1px dashed rgba(138,143,150,.22)}
+.hours li .mono{padding-top:3px;color:var(--tech)}
+.hours li.today{color:var(--paper)}
+.hours li.today .mono{color:var(--or)}
+.hours li.today span:last-child{font-weight:500}
+.status{display:none;align-items:center;gap:10px;margin-bottom:14px;font-family:var(--fm);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--tech);display:block}
+.status.open i{background:var(--or);box-shadow:0 0 0 4px rgba(159,208,203,.22)}
+.js-ready .status.ready{display:flex}
+.ig{overflow-wrap:anywhere;font-size:19px;display:inline-flex;align-items:center;min-height:48px}
+.private{margin-top:28px;color:var(--tech);font-size:14px}
+@media (min-width:900px){
+  .cta-big{grid-template-columns:1fr 1fr;max-width:980px}
+  .cta-big .btn{min-height:76px;font-size:28px}
+  .cinfo{grid-template-columns:1fr 1.25fr 1fr;gap:0 48px;border-top:0;margin-top:88px}
+  .ccol{border-bottom:0;border-top:1px solid rgba(138,143,150,.3)}
+}
+
+/* ===== FOOTER ===== */
+.foot{background:var(--ink);color:var(--tech);border-top:1px solid rgba(138,143,150,.2);padding:40px 0 36px}
+.foot .wrap{display:flex;flex-direction:column;gap:18px}
+.foot .logo{color:var(--paper);--knock:#16181B;height:30px;align-self:flex-start}
+.foot-meta{display:flex;flex-wrap:wrap;gap:8px 22px}
+.foot .baxia{color:var(--tech);opacity:.75;display:inline-flex;align-items:center;min-height:44px}
+.foot .baxia b{color:var(--paper);font-weight:500}
+@media (min-width:900px){.foot .wrap{flex-direction:row;align-items:center;justify-content:space-between}}
+
+/* ===== FIXED CTAs ===== */
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:1fr 1.35fr;height:60px;border-radius:10px;overflow:hidden;background:var(--ink);box-shadow:0 18px 40px -16px rgba(0,0,0,.55);transition:transform .45s var(--ease),opacity .35s}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--fc);font-weight:700;text-transform:uppercase;font-size:21px;letter-spacing:.03em}
+.mbar a:first-child{color:var(--paper)}
+.mbar a:last-child{background:var(--or);color:var(--ink)}
+.mbar svg{width:20px;height:20px}
+.fab{display:none}
+@media (min-width:900px){
+  .mbar{display:none}
+  .fab{display:inline-flex;position:fixed;right:28px;bottom:28px;z-index:50;box-shadow:0 18px 40px -16px rgba(22,24,27,.55);min-height:58px;padding:0 26px;font-size:21px;transition:transform .45s var(--ease),opacity .35s}
+}
+.js-ready .fab.hide{transform:translateY(150%);opacity:0;pointer-events:none}
+.js-ready .mbar:not(.show),.js-ready .fab:not(.show){transform:translateY(150%);opacity:0;pointer-events:none}
+.menu-open .mbar{opacity:0;pointer-events:none}
+
+/* reveals */
+.js-ready .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform 1s var(--ease)}
+.js-ready .rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s!important}.rv.d2{transition-delay:.16s!important}
+@media (prefers-reduced-motion:reduce){
+  .js-ready .rv{opacity:1;transform:none;transition:none}
+  .js-ready .hero .hl>span,.js-ready .hero .fade{transform:none;opacity:1}
+  .menu li a{transform:none!important}
+  .sweep.go{animation:none}
+  *{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="nav-brand" aria-label="Avanti · Biomecánica y Podología, inicio"><svg class="logo" viewBox="0 0 137 34" aria-hidden="true"><text x="0" y="26" textLength="99" lengthAdjust="spacingAndGlyphs" style="fill:currentColor;font-size:30px">avanti</text><circle cx="120" cy="17" r="15.5" style="fill:currentColor"/><g style="fill:none;stroke:var(--knock,#F4F4F1);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round"><circle cx="123.4" cy="7.6" r="1.9"/><path d="M122.2 10.6L118.2 18.4M121.4 12.2L125.4 14.2L127.6 12.4M121.4 12.2L116.4 13.2L114.4 16.2M118.2 18.4L123.2 21.4L122.2 27.4M118.2 18.4L114.2 23.4L109.2 22.4"/></g></svg></a>
+    <nav class="nav-links mono" aria-label="Principal">
+      <a href="#estudio">Estudio</a><a href="#para-quien">Para quién</a><a href="#daniel">Daniel</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-or" href="https://wa.me/34623176378?text=Hola%2C%20quer%C3%ADa%20pedir%20cita" target="_blank" rel="noopener">Pedir cita</a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i><span></span><span></span></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <ul>
+    <li><a href="#estudio" style="--i:0"><span class="mono">01</span>Estudio</a></li>
+    <li><a href="#para-quien" style="--i:1"><span class="mono">02</span>Para quién</a></li>
+    <li><a href="#daniel" style="--i:2"><span class="mono">03</span>Daniel</a></li>
+    <li><a href="#opiniones" style="--i:3"><span class="mono">04</span>Opiniones</a></li>
+    <li><a href="#contacto" style="--i:4"><span class="mono">05</span>Contacto</a></li>
+  </ul>
+  <div class="menu-foot">
+    <a class="btn btn-or" href="https://wa.me/34623176378?text=Hola%2C%20quer%C3%ADa%20pedir%20cita" target="_blank" rel="noopener">WhatsApp · 623 17 63 78</a>
+    <a class="btn btn-line" href="tel:+34623176378">Llamar</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="hero" id="top" aria-label="Inicio">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="tag mono fade" style="--fd:.05s">Biomecánica · Podología — A Coruña</p>
+      <h1 class="h-xl"><span class="hl"><span>Tu pisada,</span></span><span class="hl"><span><em>analizada.</em></span></span></h1>
+      <p class="hero-sub fade" style="--fd:.45s">Estudio de la pisada y plantillas a medida para correr, caminar y crecer sin dolor.</p>
+      <div class="hero-ctas fade" style="--fd:.55s">
+        <a class="btn btn-or" href="https://wa.me/34623176378?text=Hola%2C%20quer%C3%ADa%20pedir%20un%20estudio%20de%20la%20pisada" target="_blank" rel="noopener">Pide tu estudio <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="tel:+34623176378">Llamar</a>
+      </div>
+      <a class="gchip fade" style="--fd:.65s" href="https://www.google.com/maps/search/?api=1&amp;query=Centro+Podologico+Avanti+A+Coruna" target="_blank" rel="noopener" aria-label="5,0 en Google, ver en Google Maps"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.570-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.980-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><b>5,0</b><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></span><span class="mono" style="color:var(--tech)">en Google</span></a>
+      <div class="hero-meta mono fade" style="--fd:.75s"><span>Podología deportiva</span><span>Podología pediátrica</span><span>Plantillas a medida</span></div>
+    </div>
+    <div class="plate fade" style="--fd:.35s" aria-label="Ejemplo de mapa de presión plantar">
+      <i class="crn tl"></i><i class="crn tr"></i><i class="crn bl"></i><i class="crn br"></i>
+      <div class="plate-head mono"><span>Baropodometría</span><span class="live"><i></i>En apoyo</span></div>
+      <svg class="pmap" viewBox="0 0 460 416" role="img" aria-label="Mapa de presión plantar de los dos pies: dedos, antepié, apoyo y talón" preserveAspectRatio="xMidYMid meet">
+<defs>
+<radialGradient id="h-hot"><stop offset="0" style="stop-color:#FF3B2F"/><stop offset=".26" style="stop-color:#FF3B2F;stop-opacity:.95"/><stop offset=".46" style="stop-color:#FFD23F"/><stop offset=".68" style="stop-color:#2BD67B;stop-opacity:.9"/><stop offset=".86" style="stop-color:#2B59FF;stop-opacity:.6"/><stop offset="1" style="stop-color:#2B59FF;stop-opacity:0"/></radialGradient>
+<radialGradient id="h-warm"><stop offset="0" style="stop-color:#FFD23F"/><stop offset=".42" style="stop-color:#2BD67B;stop-opacity:.95"/><stop offset=".78" style="stop-color:#2B59FF;stop-opacity:.55"/><stop offset="1" style="stop-color:#2B59FF;stop-opacity:0"/></radialGradient>
+<radialGradient id="h-cool"><stop offset="0" style="stop-color:#2BD67B;stop-opacity:.75"/><stop offset=".5" style="stop-color:#2B59FF;stop-opacity:.8"/><stop offset="1" style="stop-color:#2B59FF;stop-opacity:0"/></radialGradient>
+<clipPath id="h-clip"><path d="M72 338C46 338 34 318 34 292C34 266 50 244 58 220C64 200 56 176 36 156C22 142 14 124 16 104C18 86 34 78 52 80C72 80 92 86 108 94C122 101 130 110 130 124C130 146 120 172 116 200C112 232 112 262 110 290C108 318 96 338 72 338Z"/><ellipse cx="48" cy="44" rx="17" ry="23"/><ellipse cx="79" cy="56" rx="9" ry="12"/><ellipse cx="96" cy="64" rx="8" ry="10.5"/><ellipse cx="111" cy="74" rx="7" ry="9"/><ellipse cx="124" cy="86" rx="6" ry="7.5"/></clipPath>
+<pattern id="h-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" style="fill:none;stroke:#F4F4F1;stroke-opacity:.07;stroke-width:1"/></pattern>
+</defs>
+<rect width="460" height="416" style="fill:url(#h-grid)"/>
+<g class="foot foot-l" transform="translate(220 40) scale(-1 1)"><g class="shape"><path d="M72 338C46 338 34 318 34 292C34 266 50 244 58 220C64 200 56 176 36 156C22 142 14 124 16 104C18 86 34 78 52 80C72 80 92 86 108 94C122 101 130 110 130 124C130 146 120 172 116 200C112 232 112 262 110 290C108 318 96 338 72 338Z"/><ellipse cx="48" cy="44" rx="17" ry="23"/><ellipse cx="79" cy="56" rx="9" ry="12"/><ellipse cx="96" cy="64" rx="8" ry="10.5"/><ellipse cx="111" cy="74" rx="7" ry="9"/><ellipse cx="124" cy="86" rx="6" ry="7.5"/></g><g clip-path="url(#h-clip)"><g class="heat"><g class="z z-heel"><ellipse class="cool" cx="74" cy="294" rx="48" ry="54" style="fill:url(#h-cool)"/><ellipse class="hot" cx="74" cy="300" rx="36" ry="40" style="fill:url(#h-hot)"/></g><g class="z z-mid"><ellipse class="cool" cx="100" cy="212" rx="26" ry="56" style="fill:url(#h-cool)"/><ellipse class="hot" cx="104" cy="214" rx="16" ry="36" style="fill:url(#h-warm)"/></g><g class="z z-fore"><ellipse class="cool" cx="72" cy="116" rx="64" ry="40" style="fill:url(#h-cool)"/><ellipse class="hot" cx="40" cy="112" rx="26" ry="24" style="fill:url(#h-hot)"/><ellipse class="hot" cx="76" cy="106" rx="24" ry="21" style="fill:url(#h-hot)"/><ellipse class="hot" cx="110" cy="122" rx="18" ry="20" style="fill:url(#h-warm)"/></g><g class="z z-toes"><ellipse class="cool" cx="48" cy="44" rx="20" ry="26" style="fill:url(#h-cool)"/><ellipse class="hot" cx="48" cy="46" rx="14" ry="18" style="fill:url(#h-warm)"/><circle class="hot" cx="79" cy="56" r="9" style="fill:url(#h-warm)"/><circle class="hot" cx="96" cy="64" r="8" style="fill:url(#h-cool)"/><circle class="hot" cx="111" cy="74" r="7" style="fill:url(#h-cool)"/><circle class="hot" cx="124" cy="86" r="6" style="fill:url(#h-cool)"/></g></g></g><g class="outline"><path d="M72 338C46 338 34 318 34 292C34 266 50 244 58 220C64 200 56 176 36 156C22 142 14 124 16 104C18 86 34 78 52 80C72 80 92 86 108 94C122 101 130 110 130 124C130 146 120 172 116 200C112 232 112 262 110 290C108 318 96 338 72 338Z"/><ellipse cx="48" cy="44" rx="17" ry="23"/><ellipse cx="79" cy="56" rx="9" ry="12"/><ellipse cx="96" cy="64" rx="8" ry="10.5"/><ellipse cx="111" cy="74" rx="7" ry="9"/><ellipse cx="124" cy="86" rx="6" ry="7.5"/></g></g>
+<g class="foot foot-r" transform="translate(240 40)"><g class="shape"><path d="M72 338C46 338 34 318 34 292C34 266 50 244 58 220C64 200 56 176 36 156C22 142 14 124 16 104C18 86 34 78 52 80C72 80 92 86 108 94C122 101 130 110 130 124C130 146 120 172 116 200C112 232 112 262 110 290C108 318 96 338 72 338Z"/><ellipse cx="48" cy="44" rx="17" ry="23"/><ellipse cx="79" cy="56" rx="9" ry="12"/><ellipse cx="96" cy="64" rx="8" ry="10.5"/><ellipse cx="111" cy="74" rx="7" ry="9"/><ellipse cx="124" cy="86" rx="6" ry="7.5"/></g><g clip-path="url(#h-clip)"><g class="heat"><g class="z z-heel"><ellipse class="cool" cx="74" cy="294" rx="48" ry="54" style="fill:url(#h-cool)"/><ellipse class="hot" cx="74" cy="300" rx="36" ry="40" style="fill:url(#h-hot)"/></g><g class="z z-mid"><ellipse class="cool" cx="100" cy="212" rx="26" ry="56" style="fill:url(#h-cool)"/><ellipse class="hot" cx="104" cy="214" rx="16" ry="36" style="fill:url(#h-warm)"/></g><g class="z z-fore"><ellipse class="cool" cx="72" cy="116" rx="64" ry="40" style="fill:url(#h-cool)"/><ellipse class="hot" cx="40" cy="112" rx="26" ry="24" style="fill:url(#h-hot)"/><ellipse class="hot" cx="76" cy="106" rx="24" ry="21" style="fill:url(#h-hot)"/><ellipse class="hot" cx="110" cy="122" rx="18" ry="20" style="fill:url(#h-warm)"/></g><g class="z z-toes"><ellipse class="cool" cx="48" cy="44" rx="20" ry="26" style="fill:url(#h-cool)"/><ellipse class="hot" cx="48" cy="46" rx="14" ry="18" style="fill:url(#h-warm)"/><circle class="hot" cx="79" cy="56" r="9" style="fill:url(#h-warm)"/><circle class="hot" cx="96" cy="64" r="8" style="fill:url(#h-cool)"/><circle class="hot" cx="111" cy="74" r="7" style="fill:url(#h-cool)"/><circle class="hot" cx="124" cy="86" r="6" style="fill:url(#h-cool)"/></g></g></g><g class="outline"><path d="M72 338C46 338 34 318 34 292C34 266 50 244 58 220C64 200 56 176 36 156C22 142 14 124 16 104C18 86 34 78 52 80C72 80 92 86 108 94C122 101 130 110 130 124C130 146 120 172 116 200C112 232 112 262 110 290C108 318 96 338 72 338Z"/><ellipse cx="48" cy="44" rx="17" ry="23"/><ellipse cx="79" cy="56" rx="9" ry="12"/><ellipse cx="96" cy="64" rx="8" ry="10.5"/><ellipse cx="111" cy="74" rx="7" ry="9"/><ellipse cx="124" cy="86" rx="6" ry="7.5"/></g></g>
+<g class="ldrs" style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:13px;font-weight:500;letter-spacing:.12em">
+<g class="ldr ldr-l" style="--d:0s"><line class="ln" x1="68" y1="82" x2="166" y2="82"/><circle class="dt" cx="170" cy="82" r="3.5"/><text class="tx" x="12" y="86.5">DEDOS</text></g>
+<g class="ldr ldr-l" style="--d:.15s"><line class="ln" x1="80" y1="162" x2="106" y2="162"/><circle class="dt" cx="110" cy="162" r="3.5"/><text class="tx" x="12" y="166.5">ANTEPIÉ</text></g>
+<g class="ldr ldr-r" style="--d:.3s"><circle class="dt" cx="342" cy="254" r="3.5"/><line class="ln" x1="346" y1="254" x2="388" y2="254"/><text class="tx" x="394" y="258.5">APOYO</text></g>
+<g class="ldr ldr-r" style="--d:.45s"><circle class="dt" cx="314" cy="340" r="3.5"/><line class="ln" x1="318" y1="340" x2="388" y2="340"/><text class="tx" x="394" y="344.5">TALÓN</text></g>
+<text class="side" x="150" y="406" text-anchor="middle">IZQ</text><text class="side" x="310" y="406" text-anchor="middle">DER</text>
+</g>
+</svg>
+      <div class="plate-foot mono"><span>Presión</span><span class="legend"><span>Baja</span><span class="bar"></span><span>Alta</span></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker mono" aria-label="Servicios">
+  <div class="ticker-track">
+    <ul><li>Estudio de la pisada</li><li>Análisis de la marcha</li><li>Técnica de carrera</li><li>Baropodometría electrónica</li><li>Plantillas a medida</li><li>Podología deportiva</li><li>Podología pediátrica</li></ul>
+    <ul aria-hidden="true"><li>Estudio de la pisada</li><li>Análisis de la marcha</li><li>Técnica de carrera</li><li>Baropodometría electrónica</li><li>Plantillas a medida</li><li>Podología deportiva</li><li>Podología pediátrica</li></ul>
+  </div>
+</div>
+
+<section class="sec study" id="estudio" aria-labelledby="estudio-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag mono rv">Así es tu estudio</p>
+      <h2 class="h-lg rv d1" id="estudio-t">De cómo pisas<br>a <em>cómo corres</em></h2>
+    </div>
+    <div class="study-grid">
+      <div class="study-aside" aria-hidden="true">
+        <div class="bignum">
+          <div class="prog"><i id="prog"></i></div>
+          <div class="num-col">
+            <div class="num-win"><div class="num-strip" id="numStrip"><span>01</span><span>02</span><span>03</span><span>04</span></div></div>
+            <div class="num-cap mono">Paso <span id="numOf">01</span> / 04<b id="numName">Exploración</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="steps" id="steps">
+        <span class="rail" aria-hidden="true"><i id="rail"></i></span>
+        <ol>
+        <li class="step" data-name="Exploración">
+          <p class="mono">01 / Exploración</p>
+          <h3>Exploración</h3>
+          <p>Escuchamos qué te pasa y exploramos tus pies.</p>
+          <svg class="fig" viewBox="0 0 340 120" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1"><g transform="translate(46 4) scale(.33)" style="stroke-width:3"><path d="M72 338C46 338 34 318 34 292C34 266 50 244 58 220C64 200 56 176 36 156C22 142 14 124 16 104C18 86 34 78 52 80C72 80 92 86 108 94C122 101 130 110 130 124C130 146 120 172 116 200C112 232 112 262 110 290C108 318 96 338 72 338Z"/></g><circle class="o" cx="62" cy="42" r="15"/><path class="o" d="M62 20V32M62 52V64M40 42H52M72 42H84"/><path d="M96 42H190" style="stroke-dasharray:3 4"/><path d="M90 104H190" style="stroke-dasharray:3 4"/><circle cx="70" cy="102" r="3" style="fill:#8A8F96"/><path d="M0 110H340" style="stroke-dasharray:2 6"/><path d="M200 36H320M200 52H286M200 68H302M200 98H260"/></svg>
+        </li>
+        <li class="step" data-name="Pisada">
+          <p class="mono">02 / Pisada</p>
+          <h3>Pisada</h3>
+          <p>Baropodometría electrónica: vemos cómo repartes el peso, en parado y en movimiento.</p>
+          <svg class="fig" viewBox="0 0 340 120" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1"><circle cx="10" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="27" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="44" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="61" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="78" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="95" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="112" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="129" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="146" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="163" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="180" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="197" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="214" cy="10" r="1.9" style="fill:#8A8F96;stroke:none;opacity:0.34"/><circle cx="231" cy="10" r="2.0" style="fill:#8A8F96;stroke:none;opacity:0.35"/><circle cx="248" cy="10" r="1.9" style="fill:#8A8F96;stroke:none;opacity:0.33"/><circle cx="265" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="282" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="299" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="316" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="333" cy="10" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="10" cy="28" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="27" cy="28" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="44" cy="28" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="61" cy="28" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="78" cy="28" r="2.0" style="fill:#8A8F96;stroke:none;opacity:0.36"/><circle cx="95" cy="28" r="2.2" style="fill:#8A8F96;stroke:none;opacity:0.42"/><circle cx="112" cy="28" r="2.3" style="fill:#8A8F96;stroke:none;opacity:0.44"/><circle cx="129" cy="28" r="2.2" style="fill:#8A8F96;stroke:none;opacity:0.41"/><circle cx="146" cy="28" r="1.9" style="fill:#8A8F96;stroke:none;opacity:0.34"/><circle cx="163" cy="28" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="180" cy="28" r="1.9" style="fill:#8A8F96;stroke:none;opacity:0.34"/><circle cx="197" cy="28" r="2.3" style="fill:#8A8F96;stroke:none;opacity:0.44"/><circle cx="214" cy="28" r="2.7" style="fill:#8A8F96;stroke:none;opacity:0.55"/><circle cx="231" cy="28" r="2.9" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="248" cy="28" r="2.7" style="fill:#8A8F96;stroke:none;opacity:0.54"/><circle cx="265" cy="28" r="2.3" style="fill:#8A8F96;stroke:none;opacity:0.43"/><circle cx="282" cy="28" r="1.9" style="fill:#8A8F96;stroke:none;opacity:0.33"/><circle cx="299" cy="28" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="316" cy="28" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="333" cy="28" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="10" cy="46" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="27" cy="46" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="44" cy="46" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="61" cy="46" r="2.1" style="fill:#8A8F96;stroke:none;opacity:0.38"/><circle cx="78" cy="46" r="2.6" style="fill:#8A8F96;stroke:none;opacity:0.52"/><circle cx="95" cy="46" r="3.2" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="112" cy="46" r="3.4" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="129" cy="46" r="3.0" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="146" cy="46" r="2.5" style="fill:#8A8F96;stroke:none;opacity:0.48"/><circle cx="163" cy="46" r="2.0" style="fill:#8A8F96;stroke:none;opacity:0.35"/><circle cx="180" cy="46" r="2.1" style="fill:#8A8F96;stroke:none;opacity:0.40"/><circle cx="197" cy="46" r="2.8" style="fill:#8A8F96;stroke:none;opacity:0.57"/><circle cx="214" cy="46" r="3.5" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="231" cy="46" r="3.8" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="248" cy="46" r="3.4" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="265" cy="46" r="2.7" style="fill:#8A8F96;stroke:none;opacity:0.55"/><circle cx="282" cy="46" r="2.1" style="fill:#8A8F96;stroke:none;opacity:0.38"/><circle cx="299" cy="46" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="316" cy="46" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="333" cy="46" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="10" cy="64" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="27" cy="64" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="44" cy="64" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="61" cy="64" r="2.2" style="fill:#8A8F96;stroke:none;opacity:0.41"/><circle cx="78" cy="64" r="2.8" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="95" cy="64" r="3.5" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="112" cy="64" r="3.8" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="129" cy="64" r="3.4" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="146" cy="64" r="2.7" style="fill:#8A8F96;stroke:none;opacity:0.54"/><circle cx="163" cy="64" r="2.1" style="fill:#8A8F96;stroke:none;opacity:0.37"/><circle cx="180" cy="64" r="2.0" style="fill:#8A8F96;stroke:none;opacity:0.37"/><circle cx="197" cy="64" r="2.6" style="fill:#8A8F96;stroke:none;opacity:0.51"/><circle cx="214" cy="64" r="3.1" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="231" cy="64" r="3.4" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="248" cy="64" r="3.1" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="265" cy="64" r="2.5" style="fill:#8A8F96;stroke:none;opacity:0.49"/><circle cx="282" cy="64" r="2.0" style="fill:#8A8F96;stroke:none;opacity:0.36"/><circle cx="299" cy="64" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="316" cy="64" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="333" cy="64" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="10" cy="82" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="27" cy="82" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="44" cy="82" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="61" cy="82" r="1.9" style="fill:#8A8F96;stroke:none;opacity:0.34"/><circle cx="78" cy="82" r="2.3" style="fill:#8A8F96;stroke:none;opacity:0.45"/><circle cx="95" cy="82" r="2.7" style="fill:#8A8F96;stroke:none;opacity:0.56"/><circle cx="112" cy="82" r="2.9" class="o" style="fill:#9FD0CB;stroke:none"/><circle cx="129" cy="82" r="2.7" style="fill:#8A8F96;stroke:none;opacity:0.54"/><circle cx="146" cy="82" r="2.2" style="fill:#8A8F96;stroke:none;opacity:0.42"/><circle cx="163" cy="82" r="1.9" style="fill:#8A8F96;stroke:none;opacity:0.32"/><circle cx="180" cy="82" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="197" cy="82" r="2.0" style="fill:#8A8F96;stroke:none;opacity:0.36"/><circle cx="214" cy="82" r="2.2" style="fill:#8A8F96;stroke:none;opacity:0.42"/><circle cx="231" cy="82" r="2.3" style="fill:#8A8F96;stroke:none;opacity:0.44"/><circle cx="248" cy="82" r="2.2" style="fill:#8A8F96;stroke:none;opacity:0.41"/><circle cx="265" cy="82" r="2.0" style="fill:#8A8F96;stroke:none;opacity:0.35"/><circle cx="282" cy="82" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="299" cy="82" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="316" cy="82" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="333" cy="82" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="10" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="27" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="44" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="61" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="78" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="95" cy="100" r="1.9" style="fill:#8A8F96;stroke:none;opacity:0.34"/><circle cx="112" cy="100" r="2.0" style="fill:#8A8F96;stroke:none;opacity:0.35"/><circle cx="129" cy="100" r="1.9" style="fill:#8A8F96;stroke:none;opacity:0.33"/><circle cx="146" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="163" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="180" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="197" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="214" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="231" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="248" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="265" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="282" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="299" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="316" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><circle cx="333" cy="100" r="1" style="fill:#8A8F96;stroke:none;opacity:.25"/><path d="M0 116H340" style="stroke-dasharray:2 6"/></svg>
+        </li>
+        <li class="step" data-name="Marcha y carrera">
+          <p class="mono">03 / Marcha y carrera</p>
+          <h3>Marcha y carrera</h3>
+          <p>Analizamos cómo caminas y tu técnica de carrera.</p>
+          <svg class="fig" viewBox="0 0 340 120" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1"><path d="M0 60C28 60 28 20 56 20S84 100 112 100 140 20 168 20 196 100 224 100 252 20 280 20 308 60 340 60" style="stroke-dasharray:3 5"/><path class="o" d="M0 60C28 60 28 20 56 20S84 100 112 100 140 20 168 20" style="stroke-width:1.5"/><circle class="o" cx="168" cy="20" r="5" style="fill:#9FD0CB"/><path d="M56 112V104M112 112V104M168 112V104M224 112V104M280 112V104"/><path d="M0 112H340"/></svg>
+        </li>
+        <li class="step" data-name="Tu solución">
+          <p class="mono">04 / Tu solución</p>
+          <h3>Tu solución</h3>
+          <p>Plantillas a medida, ortesis y consejo de calzado.</p>
+          <svg class="fig" viewBox="0 0 340 120" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1"><g transform="translate(40 2) scale(.33)" style="stroke-width:3"><path d="M72 338C40 338 28 312 30 284C32 258 50 238 54 214C58 192 44 172 26 150C8 126 8 90 22 56C34 26 60 6 86 8C112 10 128 40 132 76C136 112 126 150 120 190C114 230 114 262 112 292C110 320 96 338 72 338Z"/><path class="o" d="M72 316C54 316 48 300 50 284C52 262 66 244 70 220C74 196 62 172 48 150C34 126 34 96 44 70C54 44 72 30 88 32C104 34 112 56 114 82C116 110 108 146 104 186C100 226 100 258 98 282C96 304 88 316 72 316Z" style="stroke-dasharray:6 6"/></g><g transform="translate(150 2) scale(.33)" style="stroke-width:3"><path d="M72 338C40 338 28 312 30 284C32 258 50 238 54 214C58 192 44 172 26 150C8 126 8 90 22 56C34 26 60 6 86 8C112 10 128 40 132 76C136 112 126 150 120 190C114 230 114 262 112 292C110 320 96 338 72 338Z" transform="translate(150 0) scale(-1 1)"/><path class="o" d="M72 316C54 316 48 300 50 284C52 262 66 244 70 220C74 196 62 172 48 150C34 126 34 96 44 70C54 44 72 30 88 32C104 34 112 56 114 82C116 110 108 146 104 186C100 226 100 258 98 282C96 304 88 316 72 316Z" transform="translate(150 0) scale(-1 1)" style="stroke-dasharray:6 6"/></g><path d="M250 30H330M250 46H306M250 62H318" /><circle class="o" cx="250" cy="98" r="5" style="fill:#9FD0CB"/><path d="M262 98H330"/></svg>
+        </li>
+      </ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec who" id="para-quien" aria-labelledby="who-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag mono rv">Para quién</p>
+      <h2 class="h-lg rv d1" id="who-t">¿<em>Quién</em> viene<br>a Avanti?</h2>
+    </div>
+    <div class="tabs rv" role="tablist" aria-label="Perfiles de paciente" id="tablist" hidden>
+      <button class="tab" role="tab" id="tab-run" aria-controls="p-run" aria-selected="true"><span class="mono">01</span>Corredores</button>
+      <button class="tab" role="tab" id="tab-kids" aria-controls="p-kids" aria-selected="false" tabindex="-1"><span class="mono">02</span>Niños</button>
+      <button class="tab" role="tab" id="tab-day" aria-controls="p-day" aria-selected="false" tabindex="-1"><span class="mono">03</span>Día a día</button>
+    </div>
+    <div class="panels rv d1">
+      <div class="sweep" id="sweep" aria-hidden="true"></div>
+      <div class="panel" role="tabpanel" id="p-run" aria-labelledby="tab-run" tabindex="0">
+        <div class="lead">
+          <h3 class="panel-title">01 · Corredores</h3>
+          <p class="big">Corre mejor<br>y <em>sin molestias.</em></p>
+          <a class="btn btn-or" href="https://wa.me/34623176378?text=Hola%2C%20quer%C3%ADa%20informaci%C3%B3n%20sobre%20corredores" target="_blank" rel="noopener">Preguntar por WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="plist"><li><span class="mono">A.01</span>Análisis de la técnica de carrera</li><li><span class="mono">A.02</span>Estudio biomecánico</li><li><span class="mono">A.03</span>Asesoramiento de calzado deportivo</li><li><span class="mono">A.04</span>Plantillas a medida</li></ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-kids" aria-labelledby="tab-kids" tabindex="0">
+        <div class="lead">
+          <h3 class="panel-title">02 · Niños</h3>
+          <p class="big">Cómo pisa<br><em>mientras crece.</em></p>
+          <a class="btn btn-or" href="https://wa.me/34623176378?text=Hola%2C%20quer%C3%ADa%20informaci%C3%B3n%20sobre%20ni%C3%B1os" target="_blank" rel="noopener">Preguntar por WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="plist"><li><span class="mono">B.01</span>Podología pediátrica</li><li><span class="mono">B.02</span>Estudio de la pisada</li><li><span class="mono">B.03</span>Análisis de la marcha</li></ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-day" aria-labelledby="tab-day" tabindex="0">
+        <div class="lead">
+          <h3 class="panel-title">03 · Día a día</h3>
+          <p class="big">Para tus pies<br><em>de siempre.</em></p>
+          <a class="btn btn-or" href="https://wa.me/34623176378?text=Hola%2C%20quer%C3%ADa%20informaci%C3%B3n%20sobre%20el%20d%C3%ADa%20a%20d%C3%ADa" target="_blank" rel="noopener">Preguntar por WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="plist"><li><span class="mono">C.01</span>Quiropodia</li><li><span class="mono">C.02</span>Tratamiento del papiloma plantar</li><li><span class="mono">C.03</span>Ortesis de silicona</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec daniel" id="daniel" aria-labelledby="daniel-t">
+  <div class="wrap daniel-grid">
+    <div class="dhead">
+      <p class="tag mono rv">Tu podólogo</p>
+      <h2 class="h-lg dname rv d1" id="daniel-t"><span>Daniel</span><em>Barbeito</em></h2>
+    </div>
+    <div class="dcard rv d2">
+      <div class="plate">
+        <i class="crn tl"></i><i class="crn tr"></i><i class="crn bl"></i><i class="crn br"></i>
+        <div class="plate-head mono"><span>Avanti</span><span>A Coruña</span></div>
+        <svg class="pmap" viewBox="0 0 460 416" role="img" aria-hidden="true" aria-label="Mapa de presión plantar de los dos pies: dedos, antepié, apoyo y talón" preserveAspectRatio="xMidYMid meet">
+<defs>
+<radialGradient id="d-hot"><stop offset="0" style="stop-color:#FF3B2F"/><stop offset=".26" style="stop-color:#FF3B2F;stop-opacity:.95"/><stop offset=".46" style="stop-color:#FFD23F"/><stop offset=".68" style="stop-color:#2BD67B;stop-opacity:.9"/><stop offset=".86" style="stop-color:#2B59FF;stop-opacity:.6"/><stop offset="1" style="stop-color:#2B59FF;stop-opacity:0"/></radialGradient>
+<radialGradient id="d-warm"><stop offset="0" style="stop-color:#FFD23F"/><stop offset=".42" style="stop-color:#2BD67B;stop-opacity:.95"/><stop offset=".78" style="stop-color:#2B59FF;stop-opacity:.55"/><stop offset="1" style="stop-color:#2B59FF;stop-opacity:0"/></radialGradient>
+<radialGradient id="d-cool"><stop offset="0" style="stop-color:#2BD67B;stop-opacity:.75"/><stop offset=".5" style="stop-color:#2B59FF;stop-opacity:.8"/><stop offset="1" style="stop-color:#2B59FF;stop-opacity:0"/></radialGradient>
+<clipPath id="d-clip"><path d="M72 338C46 338 34 318 34 292C34 266 50 244 58 220C64 200 56 176 36 156C22 142 14 124 16 104C18 86 34 78 52 80C72 80 92 86 108 94C122 101 130 110 130 124C130 146 120 172 116 200C112 232 112 262 110 290C108 318 96 338 72 338Z"/><ellipse cx="48" cy="44" rx="17" ry="23"/><ellipse cx="79" cy="56" rx="9" ry="12"/><ellipse cx="96" cy="64" rx="8" ry="10.5"/><ellipse cx="111" cy="74" rx="7" ry="9"/><ellipse cx="124" cy="86" rx="6" ry="7.5"/></clipPath>
+<pattern id="d-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" style="fill:none;stroke:#F4F4F1;stroke-opacity:.07;stroke-width:1"/></pattern>
+</defs>
+<rect width="460" height="416" style="fill:url(#d-grid)"/>
+<g class="foot foot-l" transform="translate(220 40) scale(-1 1)"><g class="shape"><path d="M72 338C46 338 34 318 34 292C34 266 50 244 58 220C64 200 56 176 36 156C22 142 14 124 16 104C18 86 34 78 52 80C72 80 92 86 108 94C122 101 130 110 130 124C130 146 120 172 116 200C112 232 112 262 110 290C108 318 96 338 72 338Z"/><ellipse cx="48" cy="44" rx="17" ry="23"/><ellipse cx="79" cy="56" rx="9" ry="12"/><ellipse cx="96" cy="64" rx="8" ry="10.5"/><ellipse cx="111" cy="74" rx="7" ry="9"/><ellipse cx="124" cy="86" rx="6" ry="7.5"/></g><g clip-path="url(#d-clip)"><g class="heat"><g class="z z-heel"><ellipse class="cool" cx="74" cy="294" rx="48" ry="54" style="fill:url(#d-cool)"/><ellipse class="hot" cx="74" cy="300" rx="36" ry="40" style="fill:url(#d-hot)"/></g><g class="z z-mid"><ellipse class="cool" cx="100" cy="212" rx="26" ry="56" style="fill:url(#d-cool)"/><ellipse class="hot" cx="104" cy="214" rx="16" ry="36" style="fill:url(#d-warm)"/></g><g class="z z-fore"><ellipse class="cool" cx="72" cy="116" rx="64" ry="40" style="fill:url(#d-cool)"/><ellipse class="hot" cx="40" cy="112" rx="26" ry="24" style="fill:url(#d-hot)"/><ellipse class="hot" cx="76" cy="106" rx="24" ry="21" style="fill:url(#d-hot)"/><ellipse class="hot" cx="110" cy="122" rx="18" ry="20" style="fill:url(#d-warm)"/></g><g class="z z-toes"><ellipse class="cool" cx="48" cy="44" rx="20" ry="26" style="fill:url(#d-cool)"/><ellipse class="hot" cx="48" cy="46" rx="14" ry="18" style="fill:url(#d-warm)"/><circle class="hot" cx="79" cy="56" r="9" style="fill:url(#d-warm)"/><circle class="hot" cx="96" cy="64" r="8" style="fill:url(#d-cool)"/><circle class="hot" cx="111" cy="74" r="7" style="fill:url(#d-cool)"/><circle class="hot" cx="124" cy="86" r="6" style="fill:url(#d-cool)"/></g></g></g><g class="outline"><path d="M72 338C46 338 34 318 34 292C34 266 50 244 58 220C64 200 56 176 36 156C22 142 14 124 16 104C18 86 34 78 52 80C72 80 92 86 108 94C122 101 130 110 130 124C130 146 120 172 116 200C112 232 112 262 110 290C108 318 96 338 72 338Z"/><ellipse cx="48" cy="44" rx="17" ry="23"/><ellipse cx="79" cy="56" rx="9" ry="12"/><ellipse cx="96" cy="64" rx="8" ry="10.5"/><ellipse cx="111" cy="74" rx="7" ry="9"/><ellipse cx="124" cy="86" rx="6" ry="7.5"/></g></g>
+<g class="foot foot-r" transform="translate(240 40)"><g class="shape"><path d="M72 338C46 338 34 318 34 292C34 266 50 244 58 220C64 200 56 176 36 156C22 142 14 124 16 104C18 86 34 78 52 80C72 80 92 86 108 94C122 101 130 110 130 124C130 146 120 172 116 200C112 232 112 262 110 290C108 318 96 338 72 338Z"/><ellipse cx="48" cy="44" rx="17" ry="23"/><ellipse cx="79" cy="56" rx="9" ry="12"/><ellipse cx="96" cy="64" rx="8" ry="10.5"/><ellipse cx="111" cy="74" rx="7" ry="9"/><ellipse cx="124" cy="86" rx="6" ry="7.5"/></g><g clip-path="url(#d-clip)"><g class="heat"><g class="z z-heel"><ellipse class="cool" cx="74" cy="294" rx="48" ry="54" style="fill:url(#d-cool)"/><ellipse class="hot" cx="74" cy="300" rx="36" ry="40" style="fill:url(#d-hot)"/></g><g class="z z-mid"><ellipse class="cool" cx="100" cy="212" rx="26" ry="56" style="fill:url(#d-cool)"/><ellipse class="hot" cx="104" cy="214" rx="16" ry="36" style="fill:url(#d-warm)"/></g><g class="z z-fore"><ellipse class="cool" cx="72" cy="116" rx="64" ry="40" style="fill:url(#d-cool)"/><ellipse class="hot" cx="40" cy="112" rx="26" ry="24" style="fill:url(#d-hot)"/><ellipse class="hot" cx="76" cy="106" rx="24" ry="21" style="fill:url(#d-hot)"/><ellipse class="hot" cx="110" cy="122" rx="18" ry="20" style="fill:url(#d-warm)"/></g><g class="z z-toes"><ellipse class="cool" cx="48" cy="44" rx="20" ry="26" style="fill:url(#d-cool)"/><ellipse class="hot" cx="48" cy="46" rx="14" ry="18" style="fill:url(#d-warm)"/><circle class="hot" cx="79" cy="56" r="9" style="fill:url(#d-warm)"/><circle class="hot" cx="96" cy="64" r="8" style="fill:url(#d-cool)"/><circle class="hot" cx="111" cy="74" r="7" style="fill:url(#d-cool)"/><circle class="hot" cx="124" cy="86" r="6" style="fill:url(#d-cool)"/></g></g></g><g class="outline"><path d="M72 338C46 338 34 318 34 292C34 266 50 244 58 220C64 200 56 176 36 156C22 142 14 124 16 104C18 86 34 78 52 80C72 80 92 86 108 94C122 101 130 110 130 124C130 146 120 172 116 200C112 232 112 262 110 290C108 318 96 338 72 338Z"/><ellipse cx="48" cy="44" rx="17" ry="23"/><ellipse cx="79" cy="56" rx="9" ry="12"/><ellipse cx="96" cy="64" rx="8" ry="10.5"/><ellipse cx="111" cy="74" rx="7" ry="9"/><ellipse cx="124" cy="86" rx="6" ry="7.5"/></g></g>
+<g class="ldrs" style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:13px;font-weight:500;letter-spacing:.12em">
+<g class="ldr ldr-l" style="--d:0s"><line class="ln" x1="68" y1="82" x2="166" y2="82"/><circle class="dt" cx="170" cy="82" r="3.5"/><text class="tx" x="12" y="86.5">DEDOS</text></g>
+<g class="ldr ldr-l" style="--d:.15s"><line class="ln" x1="80" y1="162" x2="106" y2="162"/><circle class="dt" cx="110" cy="162" r="3.5"/><text class="tx" x="12" y="166.5">ANTEPIÉ</text></g>
+<g class="ldr ldr-r" style="--d:.3s"><circle class="dt" cx="342" cy="254" r="3.5"/><line class="ln" x1="346" y1="254" x2="388" y2="254"/><text class="tx" x="394" y="258.5">APOYO</text></g>
+<g class="ldr ldr-r" style="--d:.45s"><circle class="dt" cx="314" cy="340" r="3.5"/><line class="ln" x1="318" y1="340" x2="388" y2="340"/><text class="tx" x="394" y="344.5">TALÓN</text></g>
+<text class="side" x="150" y="406" text-anchor="middle">IZQ</text><text class="side" x="310" y="406" text-anchor="middle">DER</text>
+</g>
+</svg>
+      </div>
+      <div class="cap mono"><span>Daniel Barbeito Fernández</span><span>Podólogo</span></div>
+    </div>
+    <div class="dinfo">
+      <ul class="ddata rv">
+        <li><span class="mono">Máster en Podología Deportiva</span><span class="mono">01</span></li>
+        <li><span class="mono">Máster en Podología Pediátrica</span><span class="mono">02</span></li>
+      </ul>
+      <p class="motto rv"><small>Su lema</small>Formación <em style="color:var(--or-d)">continuada.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec reviews" id="opiniones" aria-labelledby="op-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag mono rv">Opiniones reales en Google · 5,0</p>
+      <h2 class="h-lg rv d1" id="op-t">Lo que <em>dicen</em></h2>
+    </div>
+    <figure class="hook rv">
+      <q>Uno de los mejores podólogos sin duda.</q>
+      <figcaption class="mono">— Yasmina López</figcaption>
+    </figure>
+    <div class="car-wrap rv d1">
+      <div class="car" id="car" tabindex="0" aria-label="Opiniones de pacientes en Google">
+        <article class="card"><div class="qm" aria-hidden="true">“</div><p>Llevo años luchando con unas lesiones en la planta del pie, después de pasar por varios profesionales sin resultados, llegué a Dani. Además de solucionar el problema tengo que resaltar su empatía y humanidad. Es un profesional y una persona excepcional. Gracias por todo.</p><footer><span class="who-n">tere carrodeguas</span><span class="src"><span class="stars" aria-label="5 estrellas"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.570-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.980-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span></footer></article>
+        <article class="card"><div class="qm" aria-hidden="true">“</div><p>Mi valoración general es de 10.<br>Es el centro de podología y estudio de la pisada mejor valorado en la ciudad con diferencia por su trato, profesionalidad, puntualidad, instalaciones modernas, limpieza y una amabilidad y paciencia infinita.</p><footer><span class="who-n">Monica Fernandez</span><span class="src"><span class="stars" aria-label="5 estrellas"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.570-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.980-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span></footer></article>
+        <article class="card"><div class="qm" aria-hidden="true">“</div><p>La verdad es que trato genial desde la primera consulta. Desde la valoración inicial hasta la entrega de plantillas y posterior acompañamiento, muy recomendable</p><footer><span class="who-n">Rubén Ares Tizón</span><span class="src"><span class="stars" aria-label="5 estrellas"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.570-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.980-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span></footer></article>
+        <article class="card"><div class="qm" aria-hidden="true">“</div><p>Daniel es un excelente profesional. El trato hacia el paciente es muy humano y cercano. Uno de los mejores podólogos sin duda. Lo recomiendo al 100%.</p><footer><span class="who-n">Yasmina López</span><span class="src"><span class="stars" aria-label="5 estrellas"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.570-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.980-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span></footer></article>
+      </div>
+      <div class="car-ui">
+        <div class="car-bar" aria-hidden="true"><i id="carBar"></i></div>
+        <div class="car-arrows">
+          <button type="button" id="prev" aria-label="Opinión anterior"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" id="next" aria-label="Opinión siguiente"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact on-dark" id="contacto" aria-labelledby="ct-t">
+  <div class="wrap">
+    <p class="tag mono rv">Contacto · Cita previa</p>
+    <h2 class="h-xl rv d1" id="ct-t">Reserva<br>tu <em>estudio.</em></h2>
+    <div class="cta-big rv d2">
+      <a class="btn btn-or" href="https://wa.me/34623176378?text=Hola%2C%20quer%C3%ADa%20pedir%20cita" target="_blank" rel="noopener">WhatsApp · 623 17 63 78</a>
+      <a class="btn btn-line" href="tel:+34623176378">Llamar · 623 17 63 78</a>
+    </div>
+    <div class="cinfo">
+      <div class="ccol rv">
+        <p class="mono t">Dirección</p>
+        <address>C/ Alcalde Suárez Ferrín 15, bajo A<br>15011 A Coruña</address>
+        <a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=Centro+Podologico+Avanti+A+Coruna" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ccol rv d1">
+        <p class="mono t">Horario</p>
+        <p class="status" id="status"><i></i><span id="statusTxt"></span></p>
+        <ul class="hours" id="hours">
+          <li data-d="1"><span class="mono">Lun</span><span>10:00–14:00</span></li>
+          <li data-d="2"><span class="mono">Mar</span><span>10:00–14:00 · 16:30–19:30</span></li>
+          <li data-d="3"><span class="mono">Mié</span><span>10:00–14:00 · 16:30–19:30</span></li>
+          <li data-d="4"><span class="mono">Jue</span><span>10:00–14:00 · 16:30–19:30</span></li>
+          <li data-d="5"><span class="mono">Vie</span><span>10:00–14:00</span></li>
+          <li data-d="6"><span class="mono">Sáb</span><span>Cerrado</span></li>
+          <li data-d="0"><span class="mono">Dom</span><span>Cerrado</span></li>
+        </ul>
+      </div>
+      <div class="ccol rv d2">
+        <p class="mono t">Instagram</p>
+        <a class="ig" href="https://www.instagram.com/avanti_biomecanicaypodologia/" target="_blank" rel="noopener">@avanti_biomecanicaypodologia</a><br>
+        <a class="lnk" href="https://www.instagram.com/avanti_biomecanicaypodologia/" target="_blank" rel="noopener">Ver perfil <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <p class="private">Solo pacientes privados.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 137 34" role="img" aria-label="avanti"><text x="0" y="26" textLength="99" lengthAdjust="spacingAndGlyphs" style="fill:currentColor;font-size:30px">avanti</text><circle cx="120" cy="17" r="15.5" style="fill:currentColor"/><g style="fill:none;stroke:var(--knock,#F4F4F1);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round"><circle cx="123.4" cy="7.6" r="1.9"/><path d="M122.2 10.6L118.2 18.4M121.4 12.2L125.4 14.2L127.6 12.4M121.4 12.2L116.4 13.2L114.4 16.2M118.2 18.4L123.2 21.4L122.2 27.4M118.2 18.4L114.2 23.4L109.2 22.4"/></g></svg>
+    <div class="foot-meta mono"><span>Biomecánica y Podología · A Coruña</span><span>Registro sanitario C-15-004070</span><span>© 2026</span></div>
+    <a class="baxia mono" href="https://baxia.es" target="_blank" rel="noopener">Creada por&nbsp;<b>BAXIA</b></a>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Contacto rápido">
+  <a href="tel:+34623176378"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Llamar</a>
+  <a href="https://wa.me/34623176378?text=Hola%2C%20quer%C3%ADa%20pedir%20cita" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.5-.3z"/></svg>WhatsApp</a>
+</nav>
+<a class="btn btn-or fab" id="fab" href="https://wa.me/34623176378?text=Hola%2C%20quer%C3%ADa%20pedir%20cita" target="_blank" rel="noopener">Pedir cita <span class="arr" aria-hidden="true">→</span></a>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var B = document.body, D = document;
+  function safe(fn, n) { try { fn(); } catch (e) { if (window.console) console.warn('[avanti] ' + n, e); } }
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  B.classList.add('js-ready');
+
+  /* hero entrance */
+  safe(function () {
+    var go = function () { B.classList.add('is-loaded'); var m = D.querySelector('.hero .pmap'); if (m) m.classList.add('on'); };
+    requestAnimationFrame(function () { requestAnimationFrame(go); });
+  }, 'hero');
+
+  /* nav background */
+  safe(function () {
+    var nav = D.getElementById('nav'), t = false;
+    function upd() { nav.classList.toggle('scrolled', window.scrollY > 12); t = false; }
+    window.addEventListener('scroll', function () { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }, 'nav');
+
+  /* mobile menu */
+  safe(function () {
+    var btn = D.getElementById('burger'), menu = D.getElementById('menu');
+    function set(open) {
+      B.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      D.documentElement.style.overflow = open ? 'hidden' : '';
+    }
+    btn.addEventListener('click', function () { set(!B.classList.contains('menu-open')); });
+    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && B.classList.contains('menu-open')) { set(false); btn.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 900 && B.classList.contains('menu-open')) set(false); });
+  }, 'menu');
+
+  /* reveals + mini map */
+  safe(function () {
+    var els = [].slice.call(D.querySelectorAll('.rv, .dcard .pmap'));
+    function show(el) { el.classList.add(el.classList.contains('pmap') ? 'on' : 'in'); }
+    if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.01, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+    setTimeout(function () { els.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight) show(el); }); }, 6000);
+  }, 'reveal');
+
+  /* fixed CTAs after hero */
+  safe(function () {
+    var hero = D.querySelector('.hero'), bar = D.getElementById('mbar'), fab = D.getElementById('fab');
+    if (!('IntersectionObserver' in window)) { bar.classList.add('show'); fab.classList.add('show'); return; }
+    new IntersectionObserver(function (en) {
+      var past = !en[0].isIntersecting && en[0].boundingClientRect.top < 0;
+      bar.classList.toggle('show', past); fab.classList.toggle('show', past);
+    }, { threshold: 0, rootMargin: '-35% 0px 0px 0px' }).observe(hero);
+    new IntersectionObserver(function (en) {
+      en.forEach(function (e) { fab.classList.toggle('hide', e.isIntersecting); });
+    }, { threshold: 0 }).observe(D.getElementById('contacto'));
+  }, 'bar');
+
+  /* study steps */
+  safe(function () {
+    var steps = [].slice.call(D.querySelectorAll('.step')), strip = D.getElementById('numStrip'),
+      of = D.getElementById('numOf'), nm = D.getElementById('numName');
+    function setActive(i) {
+      steps.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+      strip.style.transform = 'translateY(' + (-i * 25) + '%)';
+      of.textContent = '0' + (i + 1); nm.textContent = steps[i].getAttribute('data-name');
+    }
+    setActive(0);
+    if (!window.gsap || !window.ScrollTrigger) { B.classList.add('no-gsap'); return; }
+    gsap.registerPlugin(ScrollTrigger);
+    B.classList.add('gsap-on');
+    var mm = gsap.matchMedia();
+    mm.add('(min-width: 900px)', function () {
+      gsap.fromTo('#prog', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#steps', start: 'top 55%', end: 'bottom 55%', scrub: true } });
+      steps.forEach(function (s, i) {
+        ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: function (self) { if (self.isActive) setActive(i); } });
+      });
+    });
+    mm.add('(max-width: 899px)', function () {
+      gsap.fromTo('#rail', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#steps', start: 'top 70%', end: 'bottom 70%', scrub: true } });
+    });
+    setTimeout(function () { ScrollTrigger.refresh(); }, 800);
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  }, 'study');
+
+  /* tabs */
+  safe(function () {
+    var list = D.getElementById('tablist'), tabs = [].slice.call(list.querySelectorAll('[role=tab]')),
+      sweep = D.getElementById('sweep'), cur = 0, busy = null;
+    list.hidden = false;
+    function show(i) { tabs.forEach(function (t, k) { var p = D.getElementById(t.getAttribute('aria-controls')); p.hidden = k !== i; }); }
+    function select(i, focus) {
+      if (i === cur) { if (focus) tabs[i].focus(); return; }
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+      if (focus) tabs[i].focus();
+      if (tabs[i].scrollIntoView && list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: tabs[i].offsetLeft - parseFloat(getComputedStyle(list).paddingLeft || 0), behavior: RM ? 'auto' : 'smooth' });
+      }
+      cur = i;
+      if (RM) { show(i); return; }
+      clearTimeout(busy);
+      sweep.classList.remove('go'); void sweep.offsetWidth; sweep.classList.add('go');
+      busy = setTimeout(function () { show(cur); }, 320);
+    }
+    show(0);
+    sweep.addEventListener('animationend', function () { sweep.classList.remove('go'); });
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = tabs.length - 1;
+        if (n !== null) { e.preventDefault(); select(n, true); }
+      });
+    });
+  }, 'tabs');
+
+  /* carousel */
+  safe(function () {
+    var car = D.getElementById('car'), bar = D.getElementById('carBar'), prev = D.getElementById('prev'), next = D.getElementById('next'), t = false;
+    function upd() {
+      var max = car.scrollWidth - car.clientWidth, p = max > 0 ? car.scrollLeft / max : 1;
+      var vis = car.clientWidth / car.scrollWidth;
+      bar.style.transform = 'scaleX(' + Math.min(1, vis + (1 - vis) * p).toFixed(4) + ')';
+      prev.disabled = car.scrollLeft < 4; next.disabled = car.scrollLeft > max - 4; t = false;
+    }
+    function step(dir) { var c = car.querySelector('.card'); var w = c.getBoundingClientRect().width + 14; car.scrollBy({ left: dir * w, behavior: RM ? 'auto' : 'smooth' }); }
+    car.addEventListener('scroll', function () { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true });
+    prev.addEventListener('click', function () { step(-1); }); next.addEventListener('click', function () { step(1); });
+    car.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+    window.addEventListener('resize', upd); upd();
+  }, 'carousel');
+
+  /* hours: today + open/closed (Europe/Madrid) */
+  safe(function () {
+    var day, mins;
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+      day = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
+      mins = (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10);
+      if (day === undefined || isNaN(mins)) throw new Error('tz');
+    } catch (e) { var n = new Date(); day = n.getDay(); mins = n.getHours() * 60 + n.getMinutes(); }
+    var M = [600, 840], T = [990, 1170];
+    var H = { 0: [], 1: [M], 2: [M, T], 3: [M, T], 4: [M, T], 5: [M], 6: [] };
+    var open = H[day].some(function (r) { return mins >= r[0] && mins < r[1]; });
+    var li = D.querySelector('#hours li[data-d="' + day + '"]'); if (li) { li.classList.add('today'); li.setAttribute('aria-current', 'date'); }
+    var st = D.getElementById('status');
+    st.classList.add('ready'); st.classList.toggle('open', open);
+    D.getElementById('statusTxt').textContent = open ? 'Abierto ahora' : 'Cerrado ahora';
+  }, 'hours');
+});
+</script>
+</body>
+</html>
